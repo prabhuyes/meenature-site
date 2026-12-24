@@ -96,15 +96,15 @@
        The header row runs a little wider than the page column so the bigger
        logo and button sit side by side without crowding. */
     header .wrap{width:calc(100% - 24px)}
-    .bar{display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand shop" "nav gramiyum";
-         align-items:center;column-gap:10px;row-gap:2px;padding:10px 0 4px}
+    .bar{display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand shop" "divider divider" "nav gramiyum";
+         align-items:center;column-gap:10px;row-gap:2px;padding:10px 0 4px} .bar::before{content:"";grid-area:divider;border-top:1px solid var(--line);margin-top:6px}
     .brand{grid-area:brand;min-width:0}
     .brand img{width:clamp(158px,48vw,196px);height:auto}
     a.shop{grid-area:shop;align-self:center;margin-left:0;min-height:56px;
            padding:12px 18px;font-size:1.08rem;white-space:nowrap}
     nav{grid-area:nav;margin-left:0;justify-content:flex-start;gap:2px;
-        border-top:1px solid var(--line);margin-top:8px;padding-top:2px}
-    nav a{padding:10px 12px;font-size:.97rem} .gramiyum-mark{grid-area:gramiyum;height:36px !important;align-self:center;justify-self:end;margin-top:8px}
+        padding-top:2px}
+    nav a{padding:9px 7px;font-size:.9rem;white-space:nowrap} .gramiyum-mark{grid-area:gramiyum;height:44px !important;align-self:center;justify-self:end;margin-top:2px}
     .topstrip .wrap{justify-content:center;text-align:center;padding:8px 0}
     .topstrip .loc{display:none}
   }
@@ -112,7 +112,7 @@
     .brand img{width:min(47vw,178px)}
     a.shop{min-height:54px;padding-inline:14px;font-size:1rem}
     a.shop svg{width:20px;height:20px}
-    nav a{padding-inline:10px}
+    nav a{padding-inline:6px;font-size:.86rem}
   }
   @media (max-width:340px){
     .bar{column-gap:8px}
