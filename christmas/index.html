@@ -17,14 +17,43 @@
 <style>
   body{margin:0;background:#fdf8ee;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;padding:20px 14px 36px}
   img.card{width:min(560px,100%);height:auto;border-radius:14px;box-shadow:0 10px 34px rgba(60,40,20,.22)}
-  a.btn{display:inline-block;margin-top:22px;background:#124d2b;color:#fff;text-decoration:none;font-size:18px;font-weight:600;padding:14px 30px;border-radius:999px}
+  button.share{display:block;width:min(560px,100%);margin:22px auto 0;background:#1faa55;color:#fff;border:0;font-size:19px;font-weight:700;padding:16px 20px;border-radius:999px;cursor:pointer}
+  button.share:disabled{opacity:.55}
+  a.btn{display:inline-block;margin-top:14px;background:#124d2b;color:#fff;text-decoration:none;font-size:17px;font-weight:600;padding:13px 28px;border-radius:999px}
   p{color:#5c3a20;margin:16px 0 0}
+  #status{font-size:15px}
 </style>
 </head>
 <body>
   <img class="card" src="christmas-card.jpg" alt="Merry Christmas greeting from Gramiyum Yelechenahalli, brought to you by Meenature">
-  <br>
+  <button class="share" id="shareBtn" disabled>Share card + message on WhatsApp</button>
+  <p id="status">Preparing the card…</p>
   <a class="btn" href="https://www.meenature.com/">Visit www.meenature.com</a>
   <p>Gramiyum Yelechenahalli, brought to you by Meenature</p>
+<script>
+  var caption = "🎄 Merry Christmas from Gramiyum Yelechenahalli, brought to you by Meenature!\nhttps://www.meenature.com/";
+  var btn = document.getElementById('shareBtn');
+  var status = document.getElementById('status');
+  var cardFile = null;
+  fetch('christmas-card.jpg').then(function(r){ return r.blob(); }).then(function(blob){
+    cardFile = new File([blob], 'christmas-card.jpg', {type:'image/jpeg'});
+    btn.disabled = false;
+    status.textContent = 'Tap the green button, choose WhatsApp Business, then choose the customer. Card and message come together.';
+  }).catch(function(){
+    status.textContent = 'Could not prepare the card. Please refresh the page.';
+  });
+  btn.addEventListener('click', function(){
+    if (!cardFile) return;
+    var data = { files:[cardFile], text:caption, title:'Merry Christmas — Gramiyum Yelechenahalli' };
+    if (navigator.canShare && navigator.canShare(data)) {
+      navigator.share(data).catch(function(){});
+    } else if (navigator.share) {
+      navigator.share({ text:caption, title:'Merry Christmas — Gramiyum Yelechenahalli' }).catch(function(){});
+      status.textContent = 'This browser cannot attach the card. Please save the card image above and attach it in WhatsApp.';
+    } else {
+      status.textContent = 'Sharing is not supported in this browser. Please save the card image above and attach it in WhatsApp.';
+    }
+  });
+</script>
 </body>
 </html>
