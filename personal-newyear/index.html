@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027 — Prabhu &amp; Family</title>
+<meta name="description" content="Wishing you good health, happiness, prosperity and togetherness in the year ahead. With warm regards, Prabhu &amp; Family.">
+<meta property="og:type" content="website"><meta property="og:title" content="Happy New Year 2027 — Prabhu &amp; Family">
+<meta property="og:description" content="Wishing you good health, happiness, prosperity and togetherness in the year ahead.">
+<meta property="og:url" content="https://www.meenature.com/personal-newyear/">
+<meta property="og:image" content="https://www.meenature.com/personal-newyear/personal-og.jpg">
+<meta property="og:image:width" content="800"><meta property="og:image:height" content="1000">
+<link rel="icon" href="/favicon.png">
+<style>body{margin:0;background:#fdf8ee;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;padding:20px 14px 36px}img.card{width:min(560px,100%);height:auto;border-radius:14px;box-shadow:0 10px 34px rgba(60,40,20,.22)}button.share{display:block;width:min(560px,100%);margin:22px auto 0;background:#1faa55;color:#fff;border:0;font-size:19px;font-weight:700;padding:16px 20px;border-radius:999px;cursor:pointer}button.share:disabled{opacity:.55}p{color:#5c3a20;margin:16px 0 0}#status{font-size:15px}</style></head>
+<body><img class="card" src="personal-card.jpg" alt="Happy New Year 2027 greeting from Prabhu and Family">
+<button class="share" id="shareBtn" disabled>Share card + message on WhatsApp</button><p id="status">Preparing the card…</p>
+<script>var caption="✨ Happy New Year 2027! Wishing you and your family good health, happiness, prosperity and togetherness in the year ahead. With warm regards, Prabhu & Family";var btn=document.getElementById('shareBtn');var status=document.getElementById('status');var cardFile=null;fetch('personal-card.jpg').then(function(r){return r.blob();}).then(function(blob){cardFile=new File([blob],'personal-card.jpg',{type:'image/jpeg'});btn.disabled=false;status.textContent='Tap the green button, choose WhatsApp, then choose the person. Card and message come together.';}).catch(function(){status.textContent='Could not prepare the card. Please refresh the page.';});btn.addEventListener('click',function(){if(!cardFile)return;var data={files:[cardFile],text:caption,title:'Happy New Year 2027 — Prabhu & Family'};if(navigator.canShare&&navigator.canShare(data)){navigator.share(data).catch(function(){});}else if(navigator.share){navigator.share({text:caption,title:'Happy New Year 2027 — Prabhu & Family'}).catch(function(){});status.textContent='This browser cannot attach the card. Please save the card image above and attach it in WhatsApp.';}else{status.textContent='Sharing is not supported in this browser. Please save the card image above and attach it in WhatsApp.';}});</script>
+</body></html>
